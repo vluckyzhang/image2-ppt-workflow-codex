@@ -1,0 +1,36 @@
+{
+  "project_name": "图片版PPT制作项目",
+  "source_materials": [],
+  "deck_title": "",
+  "target_audience": "",
+  "total_pages": null,
+  "page_count_mode": "fixed_or_range_or_recommended",
+  "aspect_ratio": "16:9",
+  "custom_width_in": null,
+  "custom_height_in": null,
+  "color_theme": "浅色系",
+  "style": "学术简约风",
+  "font_cn": "宋体",
+  "font_en": "Times New Roman",
+  "cover": {
+    "enabled": true,
+    "mode": "auto_or_user",
+    "content": {
+      "title": "",
+      "subtitle": "",
+      "presenter": "",
+      "team_members": "",
+      "organization": "",
+      "date": ""
+    }
+  },
+  "toc": true,
+  "chapter_dividers": true,
+  "thanks_page": {
+    "enabled": true,
+    "mode": "auto_or_user",
+    "content": "感谢垂听，不足之处恳请批评指正"
+  },
+  "pptx_required": true,
+  "image_generation_mode": "codex_builtin_imagegen_only_no_api"
+}

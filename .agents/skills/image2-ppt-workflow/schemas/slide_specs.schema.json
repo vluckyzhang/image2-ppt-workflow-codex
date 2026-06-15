@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Image2PPT Slide Specs",
+  "type": "object",
+  "required": ["deck", "slides"],
+  "properties": {
+    "deck": {
+      "type": "object",
+      "required": ["title", "total_pages", "aspect_ratio", "color_theme", "style", "font_cn", "font_en"],
+      "properties": {
+        "title": {"type": "string"},
+        "total_pages": {"type": "integer", "minimum": 1},
+        "aspect_ratio": {"type": "string"},
+        "color_theme": {"type": "string"},
+        "style": {"type": "string"},
+        "font_cn": {"type": "string"},
+        "font_en": {"type": "string"}
+      }
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "page_no",
+          "slide_type",
+          "title",
+          "core_message",
+          "required_text",
+          "layout_instruction",
+          "visual_instruction",
+          "image_prompt",
+          "negative_prompt",
+          "filename"
+        ],
+        "properties": {
+          "page_no": {"type": "integer", "minimum": 1},
+          "slide_type": {"type": "string"},
+          "title": {"type": "string"},
+          "core_message": {"type": "string"},
+          "required_text": {"type": "array", "items": {"type": "string"}},
+          "layout_instruction": {"type": "string"},
+          "visual_instruction": {"type": "string"},
+          "header_footer_instruction": {"type": "string"},
+          "image_prompt": {"type": "string"},
+          "negative_prompt": {"type": "string"},
+          "filename": {"type": "string"},
+          "chapter": {"type": "string"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

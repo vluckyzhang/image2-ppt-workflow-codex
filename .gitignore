@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Runtime outputs
+0-临时文件/
+1-原始文件/
+2-中间产物/
+3-资料产出/
+
+# Sensitive / large local assets
+*.key
+*.pem
+*.p12
+*.pfx
+*.env
+.env
+.env.*
+
+# Do not commit commercial or private fonts by default
+.agents/skills/image2-ppt-workflow/assets/fonts/*
+!.agents/skills/image2-ppt-workflow/assets/fonts/.gitkeep
+
+# Generated slide images and PPTX files
+*.pptx
+*.ppt
+*.png
+*.jpg
+*.jpeg
+*.webp
+!docs/*.png
+!素材/
+!素材/微信群聊二维码.png

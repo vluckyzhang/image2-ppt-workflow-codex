@@ -34,11 +34,47 @@ def load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def infer_total_pages(slide_specs: dict[str, Any]) -> int:
+    deck = slide_specs.get("deck", {})
+    total_pages = deck.get("total_pages")
+    if total_pages:
+        return int(total_pages)
+
+    slides = slide_specs.get("slides", [])
+    if not slides:
+        raise ValueError("slide_specs.json 中缺少 deck.total_pages，且 slides 为空，无法校验批次。")
+    return max(int(s.get("page_no", 0)) for s in slides)
+
+
+def validate_batch_plan(build_state: dict[str, Any], total_pages: int) -> None:
+    batch_plan = build_state.get("batch_plan", [])
+    if not batch_plan:
+        return
+
+    expected_batches = (total_pages + 9) // 10
+    if len(batch_plan) != expected_batches:
+        raise ValueError(f"批次数量不符合固定 10 页规则：应为 {expected_batches} 批，实际为 {len(batch_plan)} 批。")
+
+    for index, batch in enumerate(batch_plan):
+        batch_no = int(batch.get("batch", index + 1))
+        pages = [int(p) for p in batch.get("pages", [])]
+        start = index * 10 + 1
+        end = min(start + 9, total_pages)
+        expected_pages = list(range(start, end + 1))
+
+        if batch_no != index + 1:
+            raise ValueError(f"批次编号不连续：应为 {index + 1}，实际为 {batch_no}。")
+        if pages != expected_pages:
+            raise ValueError(f"第 {batch_no} 批页码不符合固定 10 页规则：应为 {expected_pages}，实际为 {pages}。")
+
+
 def main() -> None:
     args = parse_args()
     root = Path.cwd()
     slide_specs = load_json(root / args.slide_specs)
     build_state = load_json(root / args.build_state)
+    total_pages = infer_total_pages(slide_specs)
+    validate_batch_plan(build_state, total_pages)
 
     batch_no = args.batch or int(build_state.get("current_batch", 1))
     batch = next((b for b in build_state.get("batch_plan", []) if int(b.get("batch")) == batch_no), None)

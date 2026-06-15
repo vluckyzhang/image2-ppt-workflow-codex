@@ -76,7 +76,27 @@ python .agents/skills/image2-ppt-workflow/scripts/01_初始化项目结构.py
 请调用 $image2-ppt-workflow，基于我上传的资料制作图片版PPT。先分析资料并列计划，不要直接生成图片。
 ```
 
-### 4. 用户确认后开始生成
+### 4. 更新 Skill
+
+在 Codex 中输入：
+
+```text
+$image2-ppt-workflow update
+```
+
+Skill 会从 GitHub 获取最新版并安装到当前 Skill 目录。也可以手动运行：
+
+```bash
+python .agents/skills/image2-ppt-workflow/scripts/00_更新并安装Skill.py
+```
+
+安装到 Codex 全局 skills 目录：
+
+```bash
+python .agents/skills/image2-ppt-workflow/scripts/00_更新并安装Skill.py --scope codex
+```
+
+### 5. 用户确认后开始生成
 
 ```text
 任务无误，开始制作。
@@ -85,14 +105,14 @@ python .agents/skills/image2-ppt-workflow/scripts/01_初始化项目结构.py
 如果总页数超过10页，只生成第1批，不要一次性生成全部。
 ```
 
-### 5. 继续下一批
+### 6. 继续下一批
 
 ```text
 继续生成下一批。
 请读取 build_state.json 和 slide_specs.json，不要重做已完成页面。
 ```
 
-### 6. 图片完成后组装 PPTX
+### 7. 图片完成后组装 PPTX
 
 ```bash
 python .agents/skills/image2-ppt-workflow/scripts/02_生成PPTX_图片居中排版.py --aspect-ratio 16:9
@@ -144,6 +164,7 @@ python .agents/skills/image2-ppt-workflow/scripts/02_生成PPTX_图片居中排�
 │        ├─ references/
 │        ├─ schemas/
 │        ├─ scripts/
+│        │  └─ 00_更新并安装Skill.py
 │        └─ assets/
 ├─ .github/
 │  ├─ ISSUE_TEMPLATE/

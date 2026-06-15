@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Added `$image2-ppt-workflow update` workflow.
+- Added `00_更新并安装Skill.py` to download the latest Skill from GitHub and install it into the current, project, or global skills directory.
+
 ## [0.1.0] - 2026-06-15
 
 ### Added

@@ -1,6 +1,6 @@
 ---
 name: image2-ppt-workflow
-description: 当用户要求基于报告、论文、文献、文本或资料制作“图片版PPT”“Image 2 PPT”“用内置imagegen生成PPT图片并组装为pptx”时使用。本Skill不使用OpenAI API，只使用Codex内置$imagegen生成图片，并用本地脚本将图片按顺序居中排版为pptx。适用于学术汇报、课程汇报、竞赛路演、研究报告、项目启动会等。
+description: 当用户要求基于报告、论文、文献、文本或资料制作“图片版PPT”“Image 2 PPT”“用内置imagegen生成PPT图片并组装为pptx”时使用；当用户输入“$image2-ppt-workflow update”或要求更新/安装最新版 image2-ppt-workflow Skill 时，也使用本 Skill 的更新脚本从 GitHub 获取最新版本并安装。本Skill不使用OpenAI API，只使用Codex内置$imagegen生成图片，并用本地脚本将图片按顺序居中排版为pptx。适用于学术汇报、课程汇报、竞赛路演、研究报告、项目启动会等。
 ---
 
 # Image 2 图片版 PPT 中文工作流 Skill
@@ -12,6 +12,42 @@ description: 当用户要求基于报告、论文、文献、文本或资料制�
 - 开源协议：MIT License
 - SPDX-License-Identifier: MIT
 
+## Update 指令优先级
+
+如果用户输入或明确要求：
+
+```text
+$image2-ppt-workflow update
+```
+
+必须优先执行更新流程，不进入 PPT 制作流程，不询问页数/风格，不调用 `$imagegen`。
+
+更新步骤：
+
+1. 定位当前 Skill 目录下的更新脚本：`scripts/00_更新并安装Skill.py`。
+2. 运行：
+
+```bash
+python .agents/skills/image2-ppt-workflow/scripts/00_更新并安装Skill.py
+```
+
+3. 如果当前 Skill 是全局安装，按实际位置运行同名脚本；常见位置包括：
+
+```text
+$CODEX_HOME/skills/image2-ppt-workflow/scripts/00_更新并安装Skill.py
+~/.codex/skills/image2-ppt-workflow/scripts/00_更新并安装Skill.py
+~/.agents/skills/image2-ppt-workflow/scripts/00_更新并安装Skill.py
+```
+
+4. 默认更新当前脚本所在的 Skill 目录；如用户指定项目或全局安装位置，可使用：
+
+```bash
+python path/to/00_更新并安装Skill.py --scope project
+python path/to/00_更新并安装Skill.py --scope codex
+python path/to/00_更新并安装Skill.py --target "path/to/image2-ppt-workflow"
+```
+
+5. 更新完成后，提示用户重启或刷新 Codex 会话，让新版 Skill 进入可发现列表。
 
 ## 0. 适用边界
 

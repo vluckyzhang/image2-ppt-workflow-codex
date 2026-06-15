@@ -23,6 +23,9 @@ Thumbs.db
 2-中间产物/
 3-资料产出/
 
+# Skill updater backups
+.agents/skills/.image2-ppt-workflow_backup_*/
+
 # Sensitive / large local assets
 *.key
 *.pem

@@ -31,6 +31,28 @@
 请调用 $image2-ppt-workflow，基于我上传的资料制作图片版PPT。先分析资料并列计划，不要直接生成图片。
 ```
 
+## 更新 Skill
+
+在 Codex 中输入：
+
+```text
+$image2-ppt-workflow update
+```
+
+Skill 会从 GitHub 获取最新版并安装到当前 Skill 目录。
+
+也可以手动运行：
+
+```bash
+python .agents/skills/image2-ppt-workflow/scripts/00_更新并安装Skill.py
+```
+
+安装到 Codex 全局 skills 目录：
+
+```bash
+python .agents/skills/image2-ppt-workflow/scripts/00_更新并安装Skill.py --scope codex
+```
+
 ## 本地依赖
 
 仅 PPTX 组装脚本需要：

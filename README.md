@@ -6,21 +6,6 @@
 [![Skill Language](https://img.shields.io/badge/language-Chinese-blue.svg)](#)
 [![Codex Skill](https://img.shields.io/badge/Codex-Skill-green.svg)](#)
 
-## 作者信息
-
-- **作者 / 维护者：** vluckyzhang
-- **邮箱：** vluckyzhang@163.com
-- **开源协议：** MIT License
-- **年份：** 2026
-
-## 联系与交流
-
-邮箱：vluckyzhang@163.com
-
-![微信群聊二维码：2026 All in AI 交流学习](素材/微信群聊二维码.png)
-
-微信群：2026 All in AI 交流学习。若二维码过期，可通过邮箱联系更新。
-
 ## 项目定位
 
 本项目不是普通提示词集合，而是一个面向 Codex 的“图片版 PPT 生成工作流 Skill”。它适用于：
@@ -182,6 +167,19 @@ python .agents/skills/image2-ppt-workflow/scripts/02_生成PPTX_图片居中排�
 ├─ SECURITY.md
 └─ requirements.txt
 ```
+
+## 作者与交流
+
+- 作者 / 维护者：vluckyzhang
+- 邮箱：<vluckyzhang@163.com>
+- 开源协议：MIT License
+- 年份：2026
+
+<p align="center">
+  <img src="./素材/微信群聊二维码.png" alt="微信群聊二维码：2026 All in AI 交流学习" width="320">
+</p>
+
+<p align="center">微信群：2026 All in AI 交流学习。若二维码过期，可通过邮箱联系更新。</p>
 
 ## 开源协议
 
